@@ -1,0 +1,230 @@
+.login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(490px, 1fr);
+  min-height: 100dvh;
+  background: #fffdfa;
+}
+.login-art {
+  position: relative;
+  display: grid;
+  padding: clamp(18px, 2vw, 36px);
+  background:
+    url("/assets/brand/landscape.svg") center bottom / 100% 22% no-repeat,
+    radial-gradient(ellipse at 34% 22%, #ba3340 0%, #951528 43%, #720b20 81%, #580e1c);
+  isolation: isolate;
+  overflow: hidden;
+}
+.login-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.18;
+  background: repeating-linear-gradient(125deg, transparent 0 2px, #f9b65326 2px 3px);
+  pointer-events: none;
+}
+.silk-frame {
+  position: relative;
+  border: 1px solid #efd09866;
+  box-shadow:
+    inset 0 0 0 5px #85122a40,
+    inset 0 0 0 6px #efd09824;
+}
+.silk-frame::before,
+.silk-frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background-color: #edc887;
+}
+.silk-frame::after {
+  top: 100%;
+}
+.pendant {
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * clamp(18px, 2vw, 36px));
+  width: min(111%, 73vh);
+  transform: translateX(-50%);
+  max-height: 85%;
+  object-fit: contain;
+  object-position: top;
+  pointer-events: none;
+}
+.art-caption {
+  position: absolute;
+  top: 71%;
+  width: 100%;
+  color: #ffe5b2;
+  text-align: center;
+  text-shadow: 0 2px 10px #40000a91;
+}
+.art-caption span {
+  font: 600 clamp(26px, 3vw, 48px)/1.4 var(--font-display);
+  letter-spacing: 0.35em;
+  padding-left: 0.35em;
+}
+.art-caption small {
+  display: block;
+  margin-top: 14px;
+  font:
+    13px/1.2 Georgia,
+    serif;
+  letter-spacing: 0.36em;
+}
+.login-panel {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  align-items: center;
+  padding: 78px 32px 46px;
+}
+.login-card {
+  width: min(100%, 404px);
+  min-width: 0;
+  margin: auto;
+}
+.login-card .facet-logo {
+  margin-bottom: 40px;
+}
+.login-card h1 {
+  margin: 0;
+  font: 600 clamp(28px, 2.4vw, 38px)/1.34 var(--font-display);
+  color: #3c1920;
+}
+.login-description {
+  margin: 10px 0 30px;
+  color: var(--color-muted-foreground);
+  font-size: 15px;
+}
+.login-card .ant-alert {
+  margin-bottom: 16px;
+}
+.login-card .ant-form-item {
+  margin-bottom: 20px;
+}
+.login-card .ant-form-item-label > label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.login-card .ant-input-affix-wrapper {
+  height: 50px;
+  border-radius: 4px;
+}
+.login-card .ant-input-prefix {
+  color: #967b61;
+  margin-inline-end: 12px;
+}
+.login-card .ant-btn-primary {
+  height: 52px;
+  margin-top: 6px;
+  gap: 16px;
+  font-size: 17px;
+}
+.login-card .ant-btn-primary:not(:disabled):hover {
+  background: #771326;
+}
+.login-language {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+}
+.demo-roles {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #e7dbcb;
+}
+.demo-roles p {
+  margin: 0 0 10px;
+  color: #6b5d58;
+  font-size: 14px;
+}
+.demo-roles > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.demo-roles button {
+  cursor: pointer;
+  font: 500 14px/1.4 var(--font-body);
+  background: transparent;
+  padding: 9px 2px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  color: #50403b;
+}
+.demo-roles button:is(:hover, [aria-pressed="true"]) {
+  color: var(--color-primary);
+  border-color: #ad4f58;
+  background: #fcf1ee;
+}
+.demo-roles small {
+  display: block;
+  margin-top: 14px;
+  color: #70635d;
+  font-size: 13px;
+}
+.demo-roles code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 880px) {
+  .login-shell {
+    display: block;
+  }
+  .login-art {
+    height: clamp(110px, 18vh, 170px);
+    padding: 0;
+    background-size:
+      100% 85%,
+      cover;
+  }
+  .login-art .silk-frame {
+    border: 0;
+    box-shadow: none;
+  }
+  .silk-frame::before,
+  .silk-frame::after,
+  .art-caption {
+    display: none;
+  }
+  .pendant {
+    height: 112%;
+    max-height: none;
+    top: -12%;
+    width: auto;
+  }
+  .login-panel {
+    padding: 26px max(22px, 5vw) 34px;
+  }
+  .login-card .facet-logo {
+    margin-bottom: 24px;
+  }
+  .login-language {
+    top: 27px;
+    right: max(22px, 5vw);
+  }
+  .login-card .ant-form-item {
+    margin-bottom: 16px;
+  }
+  .login-description {
+    margin: 8px 0 20px;
+  }
+  .demo-roles {
+    margin-top: 22px;
+    padding-top: 16px;
+  }
+}
+@media (max-width: 390px) {
+  .demo-roles > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .login-card .facet-logo {
+    width: 146px;
+  }
+  .login-language button {
+    padding-inline: 10px;
+  }
+}

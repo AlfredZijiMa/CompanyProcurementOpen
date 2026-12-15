@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>{{ document_name }}</title>
+<style>
+@page{size:A4;margin:10mm}*{box-sizing:border-box}body{font-family:'Microsoft JhengHei','Noto Sans CJK TC',sans-serif;color:#172d3a;margin:0;font-size:12px}main{max-width:190mm;margin:auto}h1{font-size:20px;margin:8px 0}h2{font-size:13px;margin:10px 0 5px}p{margin:5px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}td,th{border:1px solid #9babb1;padding:5px;word-break:break-word;text-align:left}th{background:#faf1eb}small{font-size:9px}section{break-inside:avoid}.sheet{break-before:page}.toolbar{margin:12px}button{padding:10px 18px}.muted{color:#52616b}@media print{.toolbar{display:none}main{max-width:none}a{color:inherit}tr{break-inside:avoid}}
+/* Physical print dimensions are independent of the screen viewport. */
+@media print{
+ html,body{width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important}
+ body{font-size:9pt;line-height:1.3;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ main{width:100%;max-width:190mm;margin:0 auto}
+ h1{font-size:14pt;line-height:1.2;margin:0 0 2mm}
+ h2{font-size:10pt;margin:2.5mm 0 1mm;break-after:avoid;page-break-after:avoid}
+ p{margin:1.2mm 0;orphans:2;widows:2}
+ table{font-size:inherit}td,th{padding:1mm 1.4mm;overflow-wrap:anywhere}
+ thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}
+ section{break-inside:auto;page-break-inside:auto}
+ .sheet{break-before:page;page-break-before:always}
+ .sheet-heading{break-inside:avoid;break-after:avoid}
+ .summary-document{font-size:8.5pt;line-height:1.25}
+ .summary-document table{break-inside:avoid}
+ .sheet-totals{break-inside:avoid}
+}
+</style></head><body><div class="toolbar"><button onclick="document.fonts.ready.then(()=>window.print())">打印／另存 PDF</button><p>建议：A4 纵向、缩放 100%、关闭浏览器页眉和页脚。文件名：{{ document_name }}.pdf</p></div><main class="{{ 'sheets-document' if details else 'summary-document' }}">
+{% if not details %}
+<h1>棱光珠宝｜鑽石採購工單彙總</h1><p><strong>訂購表 PO：{{ order.source_reference }}　結算單：{{ settlement.get('settlement_number','待結算') }}</strong></p>
+<p>系統工單：{{ order.number }}　狀態：{{ '已結單' if order.status=='CLOSED_PURCHASE' else '處理中／非最終結算' }}</p>
+<h2>訂購需求</h2><table><thead><tr><th>石類／形狀／尺寸／級別</th><th>客名／柯打／款號</th><th>需求数量／单位</th><th>交貨期</th></tr></thead><tbody>{% for l in lines %}<tr><td>{{ l.stone_type }} {{ l.data.get('shape','') }} {{ l.data.get('size','') }} {{ l.data.get('grade','') }}</td><td>{{ l.data.get('customer','') }}／{{ l.data.get('order_reference','') }}／{{ l.data.get('style','') }}</td><td>{{ l.quantity }} {{ l.unit }}</td><td>{{ l.data.get('due_date','') }}</td></tr>{% endfor %}</tbody></table>
+<h2>石房核查及批准</h2><p>{% for check in room_checks %}{{ check.room }}：{{ check.names if check.confirmed else '未核查' }}{% if check.proxy_reason %}（代理：{{ check.proxy_reason }}）{% endif %}　{% endfor %}</p>
+<p>{% if not mandate %}正常询价及两级线上批准{% elif mandate.data.get('online_approval_skipped') %}<strong>特殊流程：已跳過老闆線上審批；老闆線下指定，由發起人代錄。</strong> 登記人：{{ mandate.data.recorded_name }}　登記時間：{{ mandate.data.recorded_at[:10] }}{% else %}老闆指定及定價批准：{{ mandate.data.decision_name }}　{{ mandate.data.decision_at[:10] }}{% endif %}{% if mandate %}　{{ mandate.data.get('decision_remarks','') }}{% endif %}</p>
+<h2>收退貨最終結果（CT）</h2><table><thead><tr><th>LF 表號</th><th style="width:30%">供應商／送貨單／上石號</th><th>批准單價／CT</th><th>收量</th><th>退量</th><th>留用</th></tr></thead><tbody>{% for s in sheets %}<tr><td>{{ s.number }}</td><td>{{ s.supplier }}<br>{{ s.delivery_number }}／{{ s.stone_number }}</td><td>{{ s.currency }} {{ s.price if s.get('items',[])|length < 2 else '按明细不同单价' }}</td><td>{{ s.received }}</td><td>{{ s.returned }}</td><td>{{ s.retained }}</td></tr>{% endfor %}<tr><th colspan="3">合計</th><td>{{ totals.received }}</td><td>{{ totals.returned }}</td><td>{{ totals.retained }}</td></tr></tbody></table>
+<h2>獨立發票與結算</h2><table><thead><tr><th>供應商／發票號</th><th>發票日期</th><th>金額</th><th>應付日期</th></tr></thead><tbody>{% for i in invoices if i.status!='VOID' %}<tr><td>{{ i.data.supplier }}<br>{{ i.data.number }}</td><td>{{ i.data.invoice_date }}</td><td>{{ i.data.get('currency','') }} {{ i.data.get('amount','待核對') }}</td><td>{{ i.data.get('due_date','') }}</td></tr>{% endfor %}</tbody></table>
+{% if combined_invoice %}<p><strong>本PO已纳入合并结算 {{ combined_invoice.settlement_number }}</strong>：{{ t(combined_invoice.supplier) }}／发票 {{ combined_invoice.number }}；开票 {{ combined_invoice.invoice_date }}；应付 {{ combined_invoice.due_date }}。</p><p>合并发票总金额：{{ combined_invoice.currency }} {{ combined_invoice.amount }}（跨PO共享金额，不应将各PO打印金额重复相加）。</p>{% else %}<p><strong>已核對結算金額：{% for currency,amount in amounts.items() %}{{ currency }} {{ amount }}　{% endfor %}</strong></p>{% endif %}
+<p>驗收及結單人：{{ settlement.get('closed_by','待確認') }}　結單日期：{{ settlement.get('closed_at','')[:10] }}</p>
+<p class="muted">本表關聯原訂購單、LF 收退貨記錄及供應商紙質憑證。全退明細保留於原收退貨記錄；本表不代表已付款。</p>
+{% else %}{% for s in sheets %}<section class="{{ 'sheet' if not loop.first else '' }}"><h1>收退货及分石记录</h1>
+<p>PO {{ order.source_reference }} · No. {{ s.number }} · {{ s.get('room',order.data.demand_room) }} · {{ s.supplier }}</p>
+<p>送货单：{{ s.delivery_number }} · 上石号：{{ s.stone_number }}</p>
+<p>收货：{{ s.received_date|replace('-','/') }} · 入库：{{ s.warehouse_date|replace('-','/') }} · 收退确认：{{ s.return_date|replace('-','/') }}</p>
+<table><thead><tr><th>原石尺寸／单价CT</th><th>收／退／留粒数</th><th>收 CT</th><th>退 CT</th><th>分石尺寸／描述</th><th>用量 CT</th></tr></thead><tbody>
+{% for lot in s.lots %}<tr><td>{{ lot.get('size',s.size) }} · {{ s.currency }} {{ lot.get('price',s.price) }}</td><td>{% if 'received_pieces' in lot %}{{ lot.received_pieces }} / {{ lot.returned_pieces if lot.returned_pieces is not none else '—' }} / {{ lot.retained_pieces if lot.retained_pieces is not none else '—' }}{% else %}—{% endif %}</td><td>{{ lot.received }}</td><td>{{ lot.returned }}</td><td colspan="2">留用 {{ lot.retained }} CT</td></tr>
+{% for part in lot.splits %}<tr><td colspan="4">分单 / Suborder: {{ part.get('suborder_number') or '—' }} · 粒 / PCS: {{ part.get('pieces') if part.get('pieces') is not none else '待确认 / Pending' }}</td><td>{{ part.size }} {{ part.description }}</td><td>{{ part.weight }}</td></tr>{% endfor %}{% endfor %}
+</tbody></table><p>合计收量 {{ s.received }} − 退量 {{ s.returned }} = 留用 {{ s.retained }} CT</p><p>实际收货及核对人：{{ s.confirmed_name }} · {{ hk(s.confirmed_at)|replace('-','/') }}</p><p>{{ s.remarks }}</p></section>{% endfor %}{% endif %}
+{% if not details %}{% include 'summary_signoffs.html' %}{% endif %}</main></body></html>

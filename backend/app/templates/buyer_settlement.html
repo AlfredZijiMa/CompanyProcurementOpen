@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8">
+<title>{{ number }} · 石料採購結算單</title>
+<style>
+@page{size:A4 portrait;margin:12mm}
+*{box-sizing:border-box}body{max-width:186mm;margin:16px auto;color:#411c24;font:14px/1.5 Arial,"Microsoft JhengHei",sans-serif}h1{text-align:center;font-size:22px;margin:2mm}h2{font-size:15px;margin:5mm 0 1mm}header{text-align:center}table{width:100%;border-collapse:collapse;margin:2mm 0}th,td{border:1px solid #999;padding:1.4mm;text-align:left;overflow-wrap:anywhere}th{background:#faf7f2}article{margin-bottom:12mm}tr{break-inside:avoid}p{margin:2mm 0}thead{display:table-header-group}
+@media print{body{margin:0;font-size:10pt}button{display:none}article{margin:0}h2{break-after:avoid}}
+</style>
+<button onclick="window.print()">列印／另存 PDF</button>
+{% macro val(v) %}{{ v if v is defined and v is not none and v != '' else '—' }}{% endmacro %}
+
+<header><strong>棱光珠宝有限公司</strong><br><small>FACET FINE JEWELLERY · DEMO</small>
+<h1>石料採購結算單</h1>{{ '已辦結' if final else '發起人覆核稿' }}</header>
+<p><b>工單 <a href="/work-orders/{{ oid }}">{{ number }}</a></b>　PO {{ val(po) }}　需求石房 {{ val(room) }}</p>
+{% for inv in pages %}<article>
+{% if not inv.receipt_only %}<table><tr><th>結算單號</th><td>{{ inv.settlement_number }}</td><th>發票供應商</th><td>{{ val(inv.invoice_supplier or inv.supplier) }}</td></tr>
+<tr><th>發票號碼</th><td>{{ val(inv.number) }}</td><th>供應商代碼</th><td>{{ inv.supplier_code or '____________' }}</td></tr>
+{% if inv.receipt_number or inv.paper_numbers_only %}<tr><th>紙本收據號</th><td colspan="3">{{ val(inv.receipt_number) }}</td></tr>{% endif %}
+<tr><th>發票日期</th><td>{{ val(inv.invoice_date) }}</td><th>發票金額／幣種</th><td>{{ val(inv.amount) }} {{ val(inv.currency) }}</td></tr>
+<tr><th>應付日期</th><td>{{ inv.due_date or '____________' }}</td><th>收票日期</th><td>{{ val(inv.received_date) }}{% if inv.term_days %}（帳期 {{ inv.term_days }} 天）{% endif %}</td></tr></table>{% endif %}
+<h2>{{ '其他收退貨明細' if inv.receipt_only else '關聯訂購明細' if inv.invoice_supplier else '發票及訂購明細' }}</h2>
+<table><thead><tr><th>石種／規格／品質</th><th>客名／柯打／款號</th><th>訂購量／交期</th>{% if not inv.receipt_only %}<th>{{ '關聯數量' if inv.invoice_supplier else '發票數量' }}</th><th>{{ '訂購單價' if inv.invoice_supplier else '單價' }}</th><th>{{ '按訂購價計算' if inv.invoice_supplier else '金額' }}</th>{% endif %}</tr></thead><tbody>
+{% for s in inv['items'] %}{% set l=lines.get(s.line_id,{}) %}
+<tr><td>{{ s.stone_type }}　{{ val(s.description) }}　{{ val(l.grade) }}{% if s.line_remarks %}<br>{{ s.line_remarks }}{% endif %}</td><td>{{ val(l.customer) }} ／ {{ val(l.order_reference) }} ／ {{ val(l.style) }}</td><td>{{ val(l.quantity) }} {{ val(l.unit) }} ／ {{ val(l.due_date) }}</td>{% if not inv.receipt_only %}<td>{{ val(s.quantity) }} {{ s.unit }}</td><td>{{ val(s.unit_price) }} {{ val(s.currency) }}/{{ s.unit }}</td><td>{{ val(s.amount) }}</td>{% endif %}</tr>
+{% endfor %}</tbody></table>
+<h2>送貨、入庫與退貨</h2>
+<table><thead><tr><th>送貨日期／送貨單</th><th>上石號／Memo／運輸單</th><th>收貨人／石房</th><th>入庫日期／分單</th><th>送貨／實收</th><th>入庫留用／退貨</th></tr></thead><tbody>
+{% for s in inv['items'] %}{% set b=batches.get(s.batch_id,{}) %}{% set unit=s.get('receipt_unit',s.unit) %}
+<tr><td>{{ val(b.dispatched_date or b.shipping_date) }}<br>{{ val(s.delivery_number) }}</td><td>{{ val(s.stone_number) }}<br>{{ val(b.memo_number) }} ／ {{ val(b.tracking_number or b.tracking) }}</td><td>{{ val(b.recipient) }} · {{ val(b.room) }}<br>{{ val(b.received_date) }}</td><td>{{ val(b.warehouse_date) }}<br>{{ val(s.warehouse_number) }}</td><td>{{ val(s.sent) }} ／ {{ val(s.received) }} {{ unit }}</td><td>{{ val(s.get('receipt_retained',s.retained)) }} ／ {{ s.total_returned }} {{ unit }}</td></tr>
+{% endfor %}</tbody></table>
+{% for unit, total in inv.batch_totals.items() %}<p><b>{{ '其他收退貨批次合計' if inv.receipt_only else '本票關聯批次合計' }}（{{ unit }}）</b>　送貨 {{ total.sent }}　入庫留用 {{ total.retained }}　退貨 {{ total.returned }}</p>{% endfor %}
+{% if not inv.receipt_only %}<p>備註　{{ val(inv.registration_remarks) }}　{{ val(inv.document_reference) }}</p>
+{% if inv.invoice_date_reason %}<p>發票日期差異依據　{{ inv.invoice_date_reason }}</p>{% endif %}
+<p>發票核對　{{ val(inv.verified_by) }}　{% if inv.verified_at %}{{ hk(inv.verified_at) }}{% endif %}</p>
+{% endif %}</article>{% endfor %}
+<p>辦結人　{{ val(closed.closed_by) }}　{% if closed.closed_at %}{{ hk(closed.closed_at) }}{% endif %}</p>
+{% if final and closed.remarks %}<p>辦結備註　{{ closed.remarks }}</p>{% endif %}
+</html>

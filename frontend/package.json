@@ -1,0 +1,40 @@
+{
+  "name": "facet-procurement",
+  "private": true,
+  "license": "MIT",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check:i18n": "node ../scripts/audit_i18n.mjs --check",
+    "format": "prettier --write src vite.config.ts index.html --log-level warn",
+    "check:format": "prettier --check src vite.config.ts index.html"
+  },
+  "dependencies": {
+    "@ant-design/icons": "^6.0.0",
+    "@ant-design/v5-patch-for-react-19": "^1.0.3",
+    "@fontsource-variable/noto-sans-sc": "^5.3.1",
+    "@fontsource-variable/noto-serif-sc": "^5.3.2",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
+    "antd": "^5.26.0",
+    "axios": "^1.9.0",
+    "dayjs": "^1.11.13",
+    "opencc-js": "^1.4.2",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-router-dom": "^7.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.8.3",
+    "vite": "^6.3.0",
+    "vitest": "^5.0.3"
+  }
+}

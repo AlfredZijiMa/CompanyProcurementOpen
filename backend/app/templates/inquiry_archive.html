@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="{{ language() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ t(order.number) }}{{ t("｜石料工单流转明细") }}</title>
+<style>
+body{font-family:"Microsoft JhengHei",sans-serif;margin:32px auto;padding:0 24px;max-width:1200px;color:#1d1d1b;line-height:1.6}
+h1,h2{color:#901729}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px}th,td{border:1px solid #ccc;padding:8px;vertical-align:top;text-align:left;overflow-wrap:anywhere}th{background:#f8f2e9}
+article{border:1px solid #dfd5c9;border-radius:6px;padding:16px;margin:16px 0}.meta{color:#676767}section{margin:28px 0}
+.table-wrap{overflow-x:auto}.timeline{padding-left:28px;border-left:2px solid #dfd5c9;margin-left:10px}.timeline>li{padding:0 0 20px 8px}.timeline>li::marker{color:#901729;font-weight:bold}.event-heading{font-size:17px;color:#901729;margin:0 0 4px}.event-details{padding-left:20px}.event-details li{margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}.record-summary{margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}.badge{display:inline-block;padding:2px 8px;border:1px solid #901729;border-radius:4px;color:#901729;font-size:13px}.archive-tools button{min-height:44px;padding:8px 18px;background:white;border:1px solid #901729;border-radius:24px;color:#901729;cursor:pointer}button:focus-visible{outline:3px solid #901729;outline-offset:3px}h3{font-size:16px;margin:0 0 8px}.empty{color:#676767}
+@media(max-width:600px){body{padding:0 16px;margin:20px auto}h1{font-size:24px}.timeline{padding-left:20px;margin-left:0}article{padding:12px}}
+@page{size:A4;margin:14mm}
+@media print{body{margin:0;max-width:none;padding:0;font-size:11px}.archive-tools{display:none}.table-wrap{overflow:visible}table{font-size:10px}thead{display:table-header-group}tr{break-inside:avoid}h2,h3,.event-heading{break-after:avoid}.event-details li{break-inside:avoid}h1{font-size:22px}h2{font-size:17px}.event-heading{font-size:13px}article{padding:10px}.timeline>li{padding-bottom:12px}}
+</style></head><body>
+<div class="archive-tools"><button type="button" onclick="window.print()">{{ t("打印／另存PDF") }}</button><p>{{ t("此档可离线保存；打印时会包含下方全部工单明细及流转历程。") }}</p></div>
+<h1>{{ t("FACET｜石料工单流转明细") }}</h1>
+<p>{{ t(order.title) }} · {{ t(order.number) }}{{ t(" · 已保存版本 ") }}{{ t(order.version) }} · <span class="badge">{{ t(status_name) }}</span></p>
+<p class="meta">{{ t("生产单：") }}{{ t(order.source_reference) }}{{ t("｜发起人：") }}{{ t(order.inquiry.creator) }}{{ t("｜需求石房：") }}{{ t(room_name(order.data.demand_room)) }}{{ t("｜当前查询轮次：") }}{{ t(order.inquiry.round) }}</p>
+<p>{{ t("客户：") }}{{ t(order.data.get('customer','')) }}{{ t("｜款号：") }}{{ t(order.data.get('style','')) }}{{ t("｜工单说明：") }}{{ t(order.data.get('comment','')) }}</p>
+<p>{{ t("表单日期：") }}{{ t(order.data.get('document_date','')) }}{{ t("｜申请人联络电话：") }}{{ t(order.data.get('applicant_phone','')) }}</p>
+{% if order.inquiry.get('excel_imports') %}<p>{{ t("Excel带入记录（仅记录档名，不保存原档；以工单内容为准）：") }}{% for source in order.inquiry.excel_imports %}{{ t(source.filename) }}{% if not loop.last %}；{% endif %}{% endfor %}</p>{% endif %}
+{% if order.status == 'CLOSED_PURCHASE' %}<p>{{ t("外购工单已关单，详见发票及香港关单记录。") }}</p>{% elif order.data.get('closed_at') %}<p>{{ t("非外购结案时间：") }}{{ t(hk(order.data.closed_at)) }}{{ t("｜结案原因：") }}{{ t(order.data.close_reason) }}</p>{% else %}<p>{{ t("此单尚未结案，以下为汇出时的工单状态。") }}</p>{% endif %}
+<section><h2>{{ t("一、原始石料需求与覆盖量") }}</h2><div class="table-wrap"><table><thead><tr><th>{{ t("石种／品质") }}</th><th>{{ t("规格") }}</th><th>{{ t("需求量") }}</th><th>{{ t("石房提供量") }}</th><th>{{ t("已确认采用") }}</th><th>{{ t("待采购缺口") }}</th></tr></thead><tbody>
+{% for line in order.lines %}<tr><td>{{ t(line.stone_type) }}／{{ t(line.description) }}{% if line.data.get('request_note') %}<br>{{ t("原表申请备注：") }}{{ t(line.data.request_note) }}{% endif %}</td><td>{{ t(line.data.get('shape','')) }} {{ t(line.data.get('size','')) }} {{ t(line.data.get('grade','')) }} {{ t(line.data.get('specification','')) }}</td><td>{{ t(line.quantity) }} {{ t(line.unit) }}</td><td>{{ t(coverage[line.id].offered_quantity) }}</td><td>{{ t(coverage[line.id].confirmed_quantity) }}</td><td>{{ t(coverage[line.id].gap) }}</td></tr>{% endfor %}
+</tbody></table></div>
+<h3>{{ t("订单对照（沿用原订购表栏位）") }}</h3><div class="table-wrap"><table><thead><tr><th>{{ t("编号／石类") }}</th><th>{{ t("客名") }}</th><th>{{ t("柯打NO") }}</th><th>{{ t("款号") }}</th><th>{{ t("开单期") }}</th><th>{{ t("交货期") }}</th></tr></thead><tbody>
+{% for line in order.lines %}<tr><td>{{ t(loop.index) }}／{{ t(line.stone_type) }}</td><td>{{ t(line.data.get('customer') or order.data.get('customer','')) }}</td><td>{{ t(line.data.get('order_reference') or order.source_reference) }}</td><td>{{ t(line.data.get('style') or order.data.get('style','')) }}</td><td>{{ t(line.data.get('order_date','')) }}</td><td>{{ t(line.data.get('due_date','')) }}</td></tr>{% endfor %}
+</tbody></table></div></section>
+<section><h2>{{ t("二、本轮可用／可改造石料明细") }}</h2>{% if offers %}<div class="table-wrap"><table><thead><tr><th>{{ t("需求石料／石房") }}</th><th>{{ t("类型／来源") }}</th><th>{{ t("实际候选石料") }}</th><th>{{ t("确认可用量") }}</th><th>{{ t("改造方案") }}</th></tr></thead><tbody>
+{% for offer in offers %}<tr><td>{{ t(line_names.get(offer.line_id,'歷史石料')) }}／{{ t(room_name(offer.room)) }}</td><td>{{ t('可直接用' if offer.kind=='AVAILABLE' else '可改造') }}／{{ t(offer.source_reference) }}</td><td>{{ t(offer.stone_type) }} {{ t(offer.description) }} {{ t(offer.get('shape','')) }} {{ t(offer.get('size','')) }} {{ t(offer.get('grade','')) }} {{ t(offer.get('specification','')) }}</td><td>{{ t(offer.quantity) }} {{ t(offer.unit) }}</td><td>{% if offer.kind=='REWORK' %}{{ t("原料 ") }}{{ t(offer.input_quantity) }} {{ t(offer.input_unit) }}；{{ t(offer.rework_plan) }}{{ t("；改造后规格：") }}{{ t(offer.target_specification) }}{% else %}{{ t("直接可用") }}{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">{{ t("本轮尚无已确认的可用／可改造候选石料。") }}</p>{% endif %}</section>
+<section><h2>{{ t("三、发起人确认采用的配石方案") }}</h2>{% if adoptions %}<div class="table-wrap"><table><thead><tr><th>{{ t("石房／来源") }}</th><th>{{ t("类型及石料") }}</th><th>{{ t("采用数量") }}</th><th>{{ t("确认时间与备注") }}</th></tr></thead><tbody>
+{% for adoption in adoptions %}<tr><td>{{ t(room_name(adoption.offer_snapshot.room)) }}／{{ t(adoption.offer_snapshot.source_reference) }}</td><td>{{ t('可直接用' if adoption.offer_snapshot.kind=='AVAILABLE' else '可改造') }}／{{ t(adoption.offer_snapshot.stone_type) }}</td><td>{{ t(adoption.quantity) }} {{ t(adoption.offer_snapshot.unit) }}</td><td>{{ t(hk(adoption.confirmed_at)) }}／{{ t(adoption.remarks) }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p class="empty">{{ t("发起人尚未确认采用方案。") }}</p>{% endif %}<p>{{ t("石房确认的可改造量不代表实际加工完成；具名内调须经发起人实收核对及发料人办结交收，才合并采用，改造料须已完成改造。此记录不代表已建立正式外部采购或发票。") }}</p></section>
+<section id="reply-history"><h2>{{ t("四、全部历次石房回复明细") }}</h2>{% for reply in history %}<article>
+<h3>{{ t("第 ") }}{{ t(reply.round) }}{{ t(" 轮 · ") }}{{ t(reply.room) }} · {{ t(reply.result) }}</h3><p class="meta">{{ t(reply.at) }}{{ t("｜回复人：") }}{{ t(reply.actor) }}｜{{ t(reply.state) }}</p>
+<p class="record-summary"><strong>{{ t("原需求：") }}</strong>{{ t(reply.item) }}</p>
+{% if reply.offers %}<ul class="event-details">{% for offer in reply.offers %}<li>{{ t(offer) }}</li>{% endfor %}</ul>{% else %}<p>{{ t("此项未提供量化候选石料；不会抵扣原需求。") }}</p>{% endif %}
+<p class="record-summary">{{ t("石料备注：") }}{{ t(reply.comment) }}<br>{{ t("整单备注：") }}{{ t(reply.order_comment) }}</p>
+</article>{% else %}<p class="empty">{{ t("尚未收到石房回复。") }}</p>{% endfor %}</section>
+{% if order.inquiry.get('diamond_case') and order.inquiry.diamond_case.mandate %}
+<section><h2>老闆指定採購</h2>{% set md=order.inquiry.diamond_case.mandate.data %}{% if md.get('online_approval_skipped') %}<p><strong>特殊流程：已跳過老闆線上審批；老闆線下指定，由發起人代錄。</strong> {{ md.recorded_name }} ｜ {{ md.recorded_at }} ｜ {{ md.decision_remarks }}</p>{% else %}<p>{{ md.get('decision_name','待批准') }} ｜ {{ md.get('decision_at','') }}</p>{% endif %}
+{% for item in order.inquiry.diamond_case.mandate.data.get('items',[]) %}<p>{{ t(item.supplier) }} ｜ {{ item.currency }} {{ item.price }}/CT</p>{% endfor %}
+{% for sheet in order.inquiry.diamond_case.sheets %}<p>LF 收退貨表 {{ sheet.data.number }} ｜ 收量 {{ sheet.data.received }} − 退量 {{ sheet.data.returned }} = 留用 {{ sheet.data.retained }} CT</p>{% endfor %}</section>
+{% else %}
+{% include 'inquiry_quotation_archive.html' %}
+{% include 'inquiry_approval_archive.html' %}
+{% endif %}
+{% include 'inquiry_fulfilment_archive.html' %}
+{% if order.inquiry.get('diamond_case') and order.inquiry.diamond_case.sheets %}
+<section><h2>收退货分石明细 / Receipt splits</h2>
+{% for sheet in order.inquiry.diamond_case.sheets %}<h3>{{ sheet.data.number }}</h3><table><thead><tr><th>来石 / Lot</th><th>尺寸 / Size</th><th>用量 CT</th><th>粒数 / PCS</th><th>分单编号 / Suborder</th><th>描述 / Description</th></tr></thead><tbody>
+{% for lot in sheet.data.get('lots',[]) %}{% set lot_number=loop.index %}{% for part in lot.splits %}<tr><td>{{ lot_number }}</td><td>{{ part.size }}</td><td>{{ part.weight }}</td><td>{{ part.get('pieces') if part.get('pieces') is not none else '待确认 / Pending' }}</td><td>{{ part.get('suborder_number') or '—' }}</td><td>{{ part.description }}</td></tr>{% endfor %}{% endfor %}
+</tbody></table>{% endfor %}</section>{% endif %}
+{% include 'inquiry_billing_archive.html' %}
+{% include 'combined_settlement_archive.html' %}
+<section id="business-timeline"><h2>{{ t("五、完整工单流转历程") }}</h2><p class="meta">{{ t("按实际操作时间排序；每一节点列明操作人及涉及项目。查阅／下载纪录保留于系统稽核，不混入此业务存单。") }}</p>
+<ol class="timeline">{% for event in timeline %}<li><h3 class="event-heading">{{ t(event.title) }}{% if event.round %}{{ t(" · 第 ") }}{{ t(event.round) }}{{ t(" 轮") }}{% endif %}</h3>
+<p class="meta">{{ t(event.at) }}{{ t("｜操作人：") }}{{ t(event.actor) }}{{ t("｜工单版次 ") }}{{ t(event.version) }}</p>
+<ul class="event-details">{% for detail in event.details %}<li>{{ t(detail) }}</li>{% endfor %}</ul></li>{% endfor %}</ol></section>
+<section id="access-history"><h2>{{ t("六、文件版本与查阅纪录") }}</h2><p>{{ t("本文件统一显示已保存版本的完整业务资料，所有获授权相关人内容相同。查阅及下载稽核另存于系统，不随下载次数改变此明细。") }}</p></section>
+<p class="meta">{{ t("离线电子存单，可使用浏览器打印或另存PDF。所有显示时间采香港时间；后续修改不会追溯改写此已下载档案。") }}</p>
+</body></html>

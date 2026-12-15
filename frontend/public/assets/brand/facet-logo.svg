@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 64">
+  <title>FACET · 棱光珠宝</title>
+  <path fill="#901729" d="M13 1h38l12 12v38L51 63H13L1 51V13Z"/>
+  <path fill="none" stroke="#f2cb8d" d="M14.5 5h35l9.5 9.5v35L49.5 59h-35L5 49.5v-35Z"/>
+  <g fill="none" stroke="#ffe3aa" stroke-width="1.7" stroke-linejoin="round">
+    <path transform="rotate(0 32 32)" d="M32 12C21 18 25 22 32 29C39 22 43 18 32 12ZM17 17Q15 28 27 27Q28 15 17 17Z"/>
+    <path transform="rotate(90 32 32)" d="M32 12C21 18 25 22 32 29C39 22 43 18 32 12ZM17 17Q15 28 27 27Q28 15 17 17Z"/>
+    <path transform="rotate(180 32 32)" d="M32 12C21 18 25 22 32 29C39 22 43 18 32 12ZM17 17Q15 28 27 27Q28 15 17 17Z"/>
+    <path transform="rotate(270 32 32)" d="M32 12C21 18 25 22 32 29C39 22 43 18 32 12ZM17 17Q15 28 27 27Q28 15 17 17Z"/>
+  </g>
+  <path fill="#ffe3aa" d="m32 26 6 6-6 6-6-6z"/>
+  <g fill="#881526" text-anchor="middle" font-family="Songti SC,SimSun,serif">
+    <text x="157" y="31" font-weight="600" font-size="29" letter-spacing="7">棱光珠宝</text>
+    <text x="158" y="56" font-size="18" letter-spacing="10">FACET</text>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+{% if order.inquiry.billing.records %}
+{% if order.status=='CLOSED_PURCHASE' %}<p class="no-print"><a href="/api/v1/work-inquiries/{{ order.id }}/procurement-summary.html?paper=1">{{ t('重新打印結算匯總') }}</a></p>{% endif %}
+<section><h2>{{ t("發票核對及發起人辦結" if order.inquiry.billing.workflow=='BUYER_OFFLINE' else "七、发票核销与香港关单") }}</h2>
+{% set labels={'confirm-papers':'確認報關／運送','submit-invoice':'提交發票核對','finish-check':'發起人覆核及歸檔','claim':'認領節點','draft':'保存草稿','release':'保存並釋放','notify':'通知供應商開票','receive':'登記發票收件','transfer':'帶廠交接','register':'登記發票明細','verify':'工廠核對','hk-review':'香港現場核對','correct-hk':'工廠修正重送','hk-invoice-return':'發票退回重新核對','close':'香港確認關單'} %}
+{% for r in order.inquiry.billing.records %}<article class="record"><h3>{{ t(r.label) }} {{ t(r.data.number|default('')) }}</h3>
+{% if r.data.settlement_number %}<p>{{ t('結算單號') }}：{{ r.data.settlement_number }} ｜ PO：{{ r.data.po_reference }}</p>{% endif %}
+{% if r.data.number %}<p>{{ t("发票：") }}{{ t(r.data.number) }}{{ t("｜供应商：") }}{{ t(r.data.invoice_supplier or r.data.supplier) }}{% if r.data.invoice_date %}{{ t("｜发票日期：") }}{{ t(r.data.invoice_date) }}{% endif %}{% if r.data.receipt_number %} · {{ t("纸本收据号") }}：{{ r.data.receipt_number }}{% endif %}</p>{% endif %}
+{% if r.data.amount is defined %}<p>{{ t("总额：") }}{{ t(r.data.amount) }} {{ t(r.data.currency) }}{% if r.data.due_date %}{{ t("｜帐期：") }}{{ t(r.data.term_days) }}{{ t(" 天｜参考到期日：") }}{{ t(r.data.due_date) }}{{ t("（非付款指令）") }}{% endif %}</p>{% endif %}
+{% if r.data.get('items') %}<table><thead><tr><th>{{ t("上石号／入仓单") }}</th><th>{{ t("石料") }}</th><th>{{ t("开票量") }}</th><th>{{ t("单价／币种") }}</th></tr></thead><tbody>{% for i in r.data['items'] %}<tr><td>{{ t(i.stone_number) }}／{{ t(i.warehouse_number) }}</td><td>{{ t(i.stone_type) }}</td><td>{{ t(i.quantity) }} {{ t(i.unit) }}</td><td>{{ t(i.unit_price) }} {{ t(i.currency) }}</td></tr>{% endfor %}</tbody></table>{% endif %}
+{% for h in r.data.history %}<p><strong>{{ t(labels.get(h.action,'確認記錄')) }}</strong>｜{{ t(h.name) }}｜{{ t(hk(h.at)) }}</p>
+{% if h['values'].get('decision') %}<p>{{ t("核对结果：") }}{{ t('核對無誤' if h['values']['decision']=='APPROVED' else '退回修正') }}</p>{% endif %}
+{% for key,label in {'remarks':'確認說明／退回原因','reference':'交接／核對參考','document_reference':'發票文件參考','correction_reference':'修正參考','notification_reference':'開票通知參考','registration_remarks':'登記說明','transfer_reference':'帶廠交接參考','number':'發票號','invoice_date':'發票日期','due_date':'參考付款到期日','amount':'發票總額','currency':'幣種','term_days':'付款帳期（天）','visit_date':'現場核對日期','transfer_date':'帶廠日期','revision':'發票版本'}.items() %}{% if h['values'].get(key) %}<p>{{ t(label) }}：{{ t(h['values'][key]) }}</p>{% endif %}{% endfor %}{% endfor %}
+</article>{% endfor %}<p>{{ t("工单关闭后唯读归档，后续交财务在线下进行。") }}</p></section>{% endif %}

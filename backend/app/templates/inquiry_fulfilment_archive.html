@@ -1,0 +1,17 @@
+{% if order.inquiry.fulfilment.records %}
+<section><h2>{{ t("购买、上石、入仓、选石及退货记录") }}</h2>
+<p>{{ t("原发起人／采购人：") }}{{ t(order.inquiry.fulfilment.purchaser) }}。{% if order.inquiry.billing and order.inquiry.billing.records %}{{ t("交收已核对，发票与关单记录见下方。") }}{% else %}{{ t('本階段交收完成，待後續開票。' if order.inquiry.fulfilment.complete else '交收處理中。') }}{% endif %}</p>
+{% set labels={'confirm-transport':'買手確認報關／運送','purchase':'確認正式購買','dispatch':'登記送貨通知','receive':'石房驗收','reconcile':'確認收貨差異','identify':'登記上石號','warehouse':'石房確認入倉單','select':'本批選石','return':'安排同批退石','return-confirm':'確認供應商收到退石','no-return':'通知全數留用','settle':'核對實際留用量','draft':'暫存草稿','release':'保存並釋放','recall-stage':'撤回本人交收提交','recall':'撤回送貨登記'} %}
+{% set fields={'memo_number':'Memo 號','reference':'購買／確認參考','purchase_date':'購買日期','delivery_number':'送貨單號','tracking_number':'物流單號','route_reason':'直送原因','received_date':'實收日期','stone_number':'上石號','warehouse_number':'入倉單號','warehouse_date':'入倉日期','difference_reference':'差異確認參考','difference_resolution':'差異處理說明','selection_reason':'選石原因','return_number':'退石單號','return_tracking':'退貨物流單號','return_date':'退貨日期','supplier_return_reference':'供應商收退確認參考','supplier_return_date':'供應商收退日期','supplier_keep_reference':'全數留用通知參考','supplier_keep_date':'通知日期','settled_remarks':'留用核對說明','remarks':'說明'} %}
+{% for r in order.inquiry.fulfilment.records %}<article class="record"><h3>{{ t(r.label) }} · {{ t(r.data.delivery_number or '購買子單') }}</h3>
+{% if r.kind=='INQUIRY_BATCH' %}<p>{{ t("供应商：") }}{{ t(r.data.supplier) }}{{ t("｜石房：") }}{{ t('嵐楓' if r.data.room=='LF' else '璞雲') }}{{ t("｜上石号：") }}{{ t(r.data.stone_number or '待登記') }}{{ t("｜入仓单：") }}{{ t(r.data.warehouse_number or '待登記') }}{{ t("｜退石单：") }}{{ t(r.data.return_number or '無') }}</p>
+<table><thead><tr><th>{{ t("石料／品质") }}</th><th>{{ t("单位") }}</th><th>{{ t("送货") }}</th><th>{{ t("实收") }}</th><th>{{ t("重量 CT") }}</th><th>{{ t("留用") }}</th><th>{{ t("不合格") }}</th><th>{{ t("未选用") }}</th></tr></thead><tbody>
+{% for i in r.data['items'] %}<tr><td>{{ t(i.stone_type) }}／{{ t(i.description) }}</td><td>{{ t(i.unit) }}</td><td>{{ t(i.sent) }}</td><td>{{ t(i.received|default('—')) }}</td><td>{{ t(i.weight|default('—')) }}</td><td>{{ t(i.retained|default('—')) }}</td><td>{{ t(i.rejected|default('—')) }}</td><td>{{ t(i.unused|default('—')) }}</td></tr>{% endfor %}
+</tbody></table>{% endif %}
+{% if r.data.return_rounds %}<h4>{{ t("分次退石记录（同一上石号／入仓单）") }}</h4>
+{% for x in r.data.return_rounds %}<p><strong>{{ t("第 ") }}{{ t(x.round) }}{{ t(" 轮 · ") }}{{ t(x.return_number) }}</strong>{{ t("｜退货日期：") }}{{ t(x.return_date) }}{{ t("｜物流：") }}{{ t(x.return_tracking) }}{{ t("｜经办：") }}{{ t(x.sent_name) }}</p><ul>
+{% for item in x['items'] %}{% for line in r.data['items'] %}{% if line.line_id==item.line_id %}<li>{{ t(line.stone_type) }}：{{ t(item.quantity) }} {{ t(line.unit) }}</li>{% endif %}{% endfor %}{% endfor %}</ul>
+<p>{% if x.supplier_return_date %}{{ t("供应商收退：") }}{{ t(x.supplier_return_date) }}｜{{ t(x.supplier_return_reference) }}{{ t("｜确认人：") }}{{ t(x.confirmed_name) }}{% else %}{{ t("待供应商确认收退") }}{% endif %}</p>{% endfor %}{% endif %}
+{% for event in r.data.history %}{% for h in event.get('steps', [event]) %}<p><strong>{{ t(labels.get(h.action,'處理記錄')) }}</strong>｜{{ t(h.name) }}｜{{ t(hk(h.at)) }}</p><ul>
+{% for key,label in fields.items() %}{% if h['values'].get(key) %}<li>{{ t(label) }}：{{ t(h['values'][key]) }}</li>{% endif %}{% endfor %}</ul>{% endfor %}{% endfor %}
+</article>{% endfor %}</section>{% endif %}

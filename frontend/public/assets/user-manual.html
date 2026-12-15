@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FACET · 石料采购演示手册 / Demo guide</title>
+  <link rel="icon" href="brand/mark.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; color: #412a26; background: #faf6f1; font: 16px/1.75 system-ui, sans-serif; }
+    main { width: min(92%, 54rem); margin: 2rem auto; }
+    header { background: #811426 url(brand/landscape.svg) bottom right / auto 65% no-repeat;
+      color: #fff0cf; padding: clamp(20px, 5vw, 48px); border-radius: 10px 10px 0 0; }
+    .wordmark, nav { display: flex; align-items: center; gap: 1rem; }
+    .wordmark { font: bold 18px Georgia, serif; letter-spacing: .2em; }
+    h1, h2 { font-family: Georgia, "Songti SC", SimSun, serif; line-height: 1.4; }
+    h1 { margin: .8em 0 0; font-size: clamp(26px, 4vw, 40px); }
+    h2 { color: #811426; font-size: 1.4em; margin: 1.6em 0 .6em; }
+    article { padding: clamp(18px, 5vw, 48px); background: white; border: 1px solid #eadbce; border-radius: 0 0 10px 10px; }
+    nav { justify-content: space-between; flex-wrap: wrap; }
+    a { color: #901729; font-weight: 600; text-underline-offset: .25em; }
+    a:focus-visible { outline: 3px solid #901729; outline-offset: 4px; }
+    code { padding: .15em .32em; font-size: .92em; background: #fbf3e9; border-radius: 4px; overflow-wrap: anywhere; }
+    li { margin-bottom: .55em; }
+    ol { padding-left: 1.45em; }
+    dt { font-weight: bold; margin-top: 1em; }
+    dd { margin: .3em 0; }
+    section + section { margin-top: 2rem; border-top: 1px solid #dac4ac; }
+    small { display: block; color: #6c5348; }
+    @media print { body, header { background: white; color: #412a26; } main { margin: 0; width: auto; }
+      nav { display: none; } article { border: 0; } section + section { break-before: page; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="wordmark"><img src="brand/mark.svg" width="42" height="42" alt=""> FACET · 棱光珠宝</div>
+    <h1>石料采购演示手册</h1>
+  </header>
+  <article>
+    <nav><a href="/">返回工作台</a><a href="#english" lang="en">English guide ↓</a></nav>
+    <section>
+      <h2>从一张工单开始</h2>
+      <p>所有示例均为虚构。登录页的角色按钮会填入账号。普通账号的初始密码保存在运行服务的电脑上，文件为 <code>instance/facet/demo-password.txt</code>。管理员使用独立的 <code>instance/facet/admin-password.txt</code>。</p>
+      <ol>
+        <li>用 <code>demo_requester</code> 登录，在「我的待办」中打开 <strong>DEMO-003</strong>，查看同一张工单中的两条石料需求。</li>
+        <li>打开「我的工单」，搜索 <strong>DEMO-001</strong> 查看草稿。新建时可手工填报，或下载空白 Excel 范本，填好后导入并核对预览。</li>
+        <li>先保存石料明细，核对派发石房，再确认保存草稿。正式提交后系统才会派发任务。切换角色前请保存编辑内容并退出登录。</li>
+      </ol>
+      <h2>换个角色继续体验</h2>
+      <dl>
+        <dt>询价 · <code>demo_diamond</code></dt>
+        <dd>在 DEMO-006 查看钻石采购需求和报价流程。宝石和晶石分别由 <code>demo_buyer</code> 和 <code>demo_crystal</code> 处理。</dd>
+        <dt>审批 · <code>demo_final</code> 和 <code>demo_boss</code></dt>
+        <dd>DEMO-007 等待预审，DEMO-008 等待最终审批。点击通过或退回会立即保存决定。只想查看时，请停留在预览页面。</dd>
+        <dt>收货与结算 · <code>demo_py</code> 和 <code>demo_diamond</code></dt>
+        <dd>在 DEMO-009 查收货物，在 DEMO-010 核对发票。申请人可在「归档工单」中查看 DEMO-005 的库存结单和 DEMO-011 的采购结算单。</dd>
+        <dt>管理 · <code>demo_admin</code></dt>
+        <dd>在业务监控查看各岗位待办。在系统管理查看账号、权限、稽核、供应商与派单规则。业务操作由对应角色完成。</dd>
+      </dl>
+      <small>演示中的变更会保存在这台电脑上。请只输入虚构内容。不要将本地密码、工作簿或数据库提交到版本库。</small>
+    </section>
+    <section id="english" lang="en">
+      <h2>Explore one work order</h2>
+      <p>All sample records are fictional. The role buttons on the login page fill in a username. Find the initial password on the host computer in <code>instance/facet/demo-password.txt</code>. Administrators use <code>instance/facet/admin-password.txt</code>.</p>
+      <ol>
+        <li>Sign in as <code>demo_requester</code>. Open <strong>DEMO-003</strong> in My tasks to see two stone requests grouped under one order.</li>
+        <li>Open My work orders and find the draft <strong>DEMO-001</strong>. For a new order, enter the stones manually or download a blank Excel template, fill it in and check the import preview.</li>
+        <li>Save the stone details, check the selected rooms and confirm the draft. Submitting the order assigns work to the next roles. Save edits and sign out before switching roles.</li>
+      </ol>
+      <h2>Follow the handoffs</h2>
+      <dl>
+        <dt>Quotes · <code>demo_diamond</code></dt>
+        <dd>Review the diamond request in DEMO-006. Gemstones and crystals go to <code>demo_buyer</code> and <code>demo_crystal</code> respectively.</dd>
+        <dt>Approvals · <code>demo_final</code> and <code>demo_boss</code></dt>
+        <dd>DEMO-007 awaits first review and DEMO-008 awaits final approval. Approve and Return save decisions immediately. Stay on the preview to browse.</dd>
+        <dt>Receiving and settlement · <code>demo_py</code> and <code>demo_diamond</code></dt>
+        <dd>Receive a delivery on DEMO-009 or verify the invoice on DEMO-010. As the requester, open archived work orders to compare DEMO-005, supplied from stock, with DEMO-011, a completed purchase.</dd>
+        <dt>Administration · <code>demo_admin</code></dt>
+        <dd>Inspect team tasks in Work monitor. Administration covers accounts, roles, audit history, supplier records and routing. Each assigned user makes their own business decisions.</dd>
+      </dl>
+      <small>Changes persist on this computer. Enter fictional data only. Keep passwords, databases and working spreadsheets out of version control.</small>
+      <p><a href="/">Return to workspace</a></p>
+    </section>
+  </article>
+</main>
+</body>
+</html>

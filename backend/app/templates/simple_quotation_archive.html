@@ -1,0 +1,4 @@
+<h3>{{ t('供应商报价') }}</h3>
+<table><thead><tr><th>{{ t('石料／规格') }}</th><th>{{ t('供应商公司名称') }}</th><th>{{ t('买价／币种／单位') }}</th><th>{{ t('销售卖价') }}</th><th>{{ t('厂价') }}</th><th>{{ t('状态') }}</th></tr></thead><tbody>
+{% for q in p.quotes %}{% set c=p.data.get('choices',{}).get(q.line_id,{}) %}<tr><td>{{ t(line_names.get(q.line_id,'石料')) }}</td><td>{{ t(q.data.supplier_name) }}</td><td>{{ t(q.data.price) }} {{ t(q.data.currency) }}／{{ t(q.data.unit) }}</td><td>{% for s in p.sales if s.line_id==q.line_id and s.status=='CONFIRMED' %}{{ t(s.data.price) }} {{ t(s.data.currency) }}／{{ t(s.data.unit) }}{% endfor %}</td><td>{% if q.data.get('calculated_factory_price') %}{{ t(q.data.calculated_factory_price) }} {{ t(q.data.currency) }}／{{ t(q.data.unit) }}<br><small>{{ t('买价') }} {{ t(q.data.price) }} ÷ 0.85</small>{% endif %}</td><td>{{ t('历史报价（已更正，不参与本次选商）' if q.status=='SUPERSEDED' else '已采用' if c.get('quote_id')==q.id else '待选择') }}</td></tr>{% endfor %}
+</tbody></table>

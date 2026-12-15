@@ -1,0 +1,1 @@
+"""Stone procurement backend package."""

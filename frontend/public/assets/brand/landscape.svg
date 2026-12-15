@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" preserveAspectRatio="none">
+  <title>山岚 · Mountain mist</title>
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#e8b76b" stop-opacity=".46"/>
+      <stop offset=".94" stop-color="#db9d63" stop-opacity="0"/>
+    </linearGradient>
+    <path id="far" d="M-20 140L34 128L62 149L110 164L167 204L210 216L249 201L274 213L280 218L304 212L312 213L350 232L423 208L469 168L491 158L506 137L539 129L563 143L574 140L606 154L650 121L677 110L699 93L712 95L729 77L742 79L768 51L780 60L794 60L830 96L837 94L873 130L886 127L904 145L950 140L982 159V360H-20Z"/>
+    <path id="middle" d="M-20 90L10 113L41 121L67 142L108 158L129 174L158 179L180 204L222 221L261 250L309 260L339 251L390 260L457 248L498 237L539 207L587 197L619 161L648 153L676 183L713 190L737 214L761 205L790 183L806 187L842 150L863 136L882 140L920 121L957 87L985 71V360H-20Z"/>
+    <path id="near" d="M-20 175Q23 163 106 214T264 282T408 293Q457 292 550 279T710 237Q747 216 778 226Q820 241 870 207T985 162"/>
+    <g id="ridges">
+      <use href="#near"/><use href="#near" y="5"/><use href="#near" y="10"/>
+      <use href="#near" y="15"/><use href="#near" y="20"/><use href="#near" y="25"/>
+    </g>
+    <path id="bird" d="M0 0Q9-1 15 5Q21-3 33-6Q19 1 15 10Q10 3 0 0" fill="#f4ce8b"/>
+    <g id="cloud" stroke="#ebbc77" fill="none" stroke-linecap="round" stroke-width="1.1">
+      <path d="M0 54H147C181 54 175 19 154 19C152-4 119-7 111 15C100 6 82 18 87 32H57C45 32 41 44 56 44H135C150 44 152 31 139 31H116C101 31 100 41 109 41"/>
+      <path d="M193 43H167M78 23H33M163 54H239M68 64H182M103 69H138"/>
+    </g>
+  </defs>
+  <g opacity=".72">
+    <circle cx="680" cy="112" r="53" fill="url(#mist)" stroke="#eab263"/>
+    <use href="#cloud" transform="translate(182 113) scale(.57)"/>
+    <use href="#cloud" transform="translate(979 1) scale(-1 .96)"/>
+    <use href="#cloud" transform="translate(10 27) scale(.94)"/>
+    <use href="#bird" transform="translate(538 51) scale(.64)"/>
+    <use href="#bird" transform="translate(578 42) scale(.9)"/>
+    <use href="#bird" transform="translate(618 26) scale(.45)"/>
+    <use href="#far" fill="url(#mist)" stroke="#edbb72" stroke-width=".8"/>
+    <use href="#middle" fill="url(#mist)" stroke="#f1c889" stroke-width="1.1"/>
+    <g stroke="#e5b472" fill="none" stroke-width=".75">
+      <use href="#ridges"/><use href="#ridges" transform="translate(-16 30) scale(1.055 1)"/>
+      <use href="#ridges" transform="translate(-30 60) scale(1.10 1)"/>
+      <use href="#ridges" transform="translate(0 90)"/>
+      <use href="#ridges" transform="translate(-60 120) scale(1.1 1)"/>
+    </g>
+  </g>
+</svg>

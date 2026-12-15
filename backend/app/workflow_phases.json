@@ -1,0 +1,10 @@
+[
+  {"id":"request","label":"建立及提交工單","nodes":["儲存工單","正式提交","建立需求"],"statuses":["DRAFT","WITHDRAWN","REVISION_DRAFT"]},
+  {"id":"rooms","label":"石房核查及配石","nodes":["石房查詢","石房核查","石房具名核查","配石確認","具名核查／內調交收","配石／內調交收","缺口處理"],"statuses":["ACTIVE","INQUIRY","INQUIRY_REPLIED","INQUIRY_READY_TO_CLOSE","INTERNAL_REVIEW","INVENTORY","SUPPLY_REVIEW"]},
+  {"id":"application","label":"外購申請及簽回","nodes":["外購申請派發","必要石房簽回","發起人提交外購","確認外購並派買手"],"statuses":["INQUIRY_TO_PURCHASE","EXTERNAL_SIGNING","EXTERNAL_RETURNED","EXTERNAL_READY"]},
+  {"id":"quotation","label":"詢價及報價","nodes":["待詢價","銷售賣價確認／詢價比較","經辦回交價格","詢價／指定採購"],"statuses":["QUOTATION_READY","QUOTING"]},
+  {"id":"approval","label":"送審及採購批准","nodes":["發起人核對／打印送審","審批主管預審","老闆審批確認","老闆預審","審批主管審批","首級審批","第二級審批","同版工單兩級批准","老闆指定批准","發起人代錄線下指定（跳過線上審批）","正常询价及批准"],"statuses":["QUOTATION_REVIEW","PRE_APPROVAL_READY","APPROVAL_IN_PROGRESS","APPROVAL_RETURNED","PURCHASE_AUTHORIZED"]},
+  {"id":"delivery","label":"購買及收退貨","nodes":["正式購買／送貨","石房驗收／上石","收發入倉","選石／同批退貨","核對留用量／待開票","LF 收退貨及分石","实际收货人验收"],"statuses":["PURCHASING","GOODS_PROCESSING","PROCUREMENT"]},
+  {"id":"settlement","label":"發票核對及結算","nodes":["買手核對線下單據及發票","發票結算","發起人通知買手開票","買手通知開票","收票员 登記發票","通知開票","收票员收票／核票员帶廠","發票登記／工廠核對","香港現場核對","各PO确认合并","填写原票资料","差异核对"],"statuses":["STEP6_COMPLETE","INVOICE_PROCESSING","INVOICE_HK_REVIEW","INVOICE_HK_REWORK","HK_REVIEW","HK_REWORK"]},
+  {"id":"closure","label":"結單及歸檔","nodes":["發起人覆核及歸檔","核票员 核對／自動關單","發起人驗收結單","最終確認／歸檔","非外購結案","電子存單","验收结单"],"statuses":["CLOSED","CLOSED_PURCHASE","CLOSED_STOCK","CLOSED_INTERNAL"]}
+]

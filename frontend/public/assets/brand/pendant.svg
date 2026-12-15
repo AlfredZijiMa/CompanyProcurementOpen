@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 820" fill="none">
+  <title>棱光 · 如意花窗金佩</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1=".1" x2=".84" y2=".91">
+      <stop stop-color="#f7ce83"/><stop offset=".18" stop-color="#fff0bc"/><stop offset=".42" stop-color="#d59748"/>
+      <stop offset=".57" stop-color="#f9d18c"/><stop offset=".83" stop-color="#bd7830"/><stop offset="1" stop-color="#ffeeae"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2=".65" y2="1">
+      <stop stop-color="#c34437"/><stop offset=".55" stop-color="#a11d27"/><stop offset="1" stop-color="#590918"/>
+    </linearGradient>
+    <radialGradient id="bead" cx=".32" cy=".24" r=".78">
+      <stop stop-color="#fff9cf"/><stop offset=".3" stop-color="#f9d788"/><stop offset=".77" stop-color="#c68039"/><stop offset="1" stop-color="#ffdc91"/>
+    </radialGradient>
+    <radialGradient id="ruby" cx=".35" cy=".26" r=".78">
+      <stop stop-color="#ff9781"/><stop offset=".22" stop-color="#ea2838"/><stop offset=".65" stop-color="#980524"/><stop offset=".9" stop-color="#590921"/><stop offset="1" stop-color="#ff6659"/>
+    </radialGradient>
+    <pattern id="links" width="9" height="19" patternUnits="userSpaceOnUse">
+      <ellipse cx="4.5" cy="9.5" rx="3.1" ry="7.5" stroke="url(#gold)" stroke-width="2.3"/>
+      <path d="M4.5 0V5M4.5 14V19" stroke="#f6cc82" stroke-width="2.5"/>
+    </pattern>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="3" dy="12" stdDeviation="12" flood-color="#390311" flood-opacity=".55"/>
+      <feDropShadow dx="1.5" dy="2" stdDeviation="1.3" flood-color="#3d1111" flood-opacity=".61"/>
+    </filter>
+    <g id="scroll" stroke="url(#gold)" stroke-linecap="round">
+      <path d="M0-135C-8-162-28-140-19-131C-9-122 2-143-13-139M-18-133C-42-139-29-159-19-158C-5-156-3-148 0-135" stroke-width="3.4"/>
+    </g>
+    <g id="ruyi">
+      <path d="M0-121Q-8-160-38-157Q-34-178-18-169Q-17-183 0-188Q17-183 18-169Q34-178 38-157Q8-160 0-121Z" fill="url(#gold)"/>
+      <path d="M0-146Q-12-165-31-161Q-28-168-15-162Q-13-178 0-181Q13-178 15-162Q28-168 31-161Q12-165 0-146Z" fill="url(#enamel)" stroke="#ad652c" stroke-width="1.2"/>
+      <path d="M-16-166Q-11-165 0-153Q11-165 16-166M0-179V-156" stroke="#f9d999" stroke-width="1.6"/>
+      <circle cy="-169" r="5.8" fill="url(#bead)"/>
+      <use href="#scroll"/><use href="#scroll" transform="scale(-1 1)"/>
+      <path d="M-34-126Q-2-132 0-106Q2-132 34-126" stroke="url(#gold)" stroke-width="3"/>
+      <circle cy="-127" r="5.5" fill="url(#bead)"/>
+    </g>
+    <g id="petal">
+      <path d="M0-22C-10-56-48-63-34-95Q-27-109-17-106Q-13-114 0-118Q13-114 17-106Q27-109 34-95C48-63 10-56 0-22Z" fill="url(#gold)" stroke="#fee7a8" stroke-width="1"/>
+      <path d="M0-38C-5-58-40-71-28-93Q-23-102-13-99Q-10-107 0-110Q10-107 13-99Q23-102 28-93C40-71 5-58 0-38Z" fill="url(#enamel)" stroke="#995124"/>
+      <path d="M0-44Q-37-104-16-92Q-11-89-9-82M0-44Q37-104 16-92Q11-89 9-82M0-50Q-16-84 0-104Q16-84 0-50Z" stroke="url(#gold)" stroke-width="2.2"/>
+      <circle cy="-91" r="4" fill="url(#bead)"/>
+      <path d="M0-13Q-20-58 0-78Q20-58 0-13Z" fill="url(#gold)"/>
+    </g>
+    <g id="bud">
+      <path d="M0-10C-4-26-33-44 0-69C33-44 4-26 0-10Z" fill="url(#gold)" stroke="#ffe7ac" stroke-width="1.4"/>
+      <path d="M0-23Q-18-43 0-60Q18-43 0-23Z" fill="url(#enamel)"/>
+      <path d="M0-28V-48" stroke="#facf85" stroke-width="2"/>
+      <circle cy="-48" r="5" fill="url(#bead)"/>
+    </g>
+    <g id="tip">
+      <path d="M0-193Q-14-178-8-168L0-158L8-168Q14-178 0-193Z" fill="url(#gold)"/>
+      <circle cy="-175" r="5.5" fill="url(#ruby)"/>
+      <path d="M0-160C-4-153-7-147-16-145M0-160C4-153 7-147 16-145" stroke="url(#gold)" stroke-width="3.4"/>
+    </g>
+    <path id="flare" d="M0-20Q1-1 14 0Q1 1 0 20Q-1 1-14 0Q-1-1 0-20" fill="#fff3ce"/>
+  </defs>
+  <g transform="translate(360 431)" filter="url(#shadow)">
+    <g transform="translate(0 -217)">
+      <path d="M-4.5 4V-310H4.5V4Z" fill="url(#links)" transform="rotate(-17)"/>
+      <path d="M-4.5 4V-310H4.5V4Z" fill="url(#links)" transform="rotate(17)"/>
+      <rect x="-15" y="-12" width="30" height="30" rx="9" fill="url(#gold)"/>
+      <path d="M-8-9V14M8-9V14" stroke="#945429" stroke-width="2"/>
+      <circle cy="26" r="13" stroke="url(#gold)" stroke-width="6"/>
+      <circle cy="4" r="6.5" fill="url(#ruby)"/>
+    </g>
+    <circle r="192" stroke="url(#gold)" stroke-width="6"/>
+    <circle r="185" stroke="#fbd590" stroke-width="3.5" stroke-dasharray=".5 6.765" stroke-linecap="round"/>
+    <circle r="123" stroke="url(#gold)" stroke-width="4"/>
+    <circle r="129" stroke="#fbe2a2" stroke-width="1.5"/>
+      <use href="#ruyi" transform="rotate(0)"/>
+      <use href="#ruyi" transform="rotate(30)"/>
+      <use href="#ruyi" transform="rotate(60)"/>
+      <use href="#ruyi" transform="rotate(90)"/>
+      <use href="#ruyi" transform="rotate(120)"/>
+      <use href="#ruyi" transform="rotate(150)"/>
+      <use href="#ruyi" transform="rotate(180)"/>
+      <use href="#ruyi" transform="rotate(210)"/>
+      <use href="#ruyi" transform="rotate(240)"/>
+      <use href="#ruyi" transform="rotate(270)"/>
+      <use href="#ruyi" transform="rotate(300)"/>
+      <use href="#ruyi" transform="rotate(330)"/>
+      <use href="#tip" transform="rotate(15)"/>
+      <use href="#tip" transform="rotate(45)"/>
+      <use href="#tip" transform="rotate(75)"/>
+      <use href="#tip" transform="rotate(105)"/>
+      <use href="#tip" transform="rotate(135)"/>
+      <use href="#tip" transform="rotate(165)"/>
+      <use href="#tip" transform="rotate(195)"/>
+      <use href="#tip" transform="rotate(225)"/>
+      <use href="#tip" transform="rotate(255)"/>
+      <use href="#tip" transform="rotate(285)"/>
+      <use href="#tip" transform="rotate(315)"/>
+      <use href="#tip" transform="rotate(345)"/>
+    <circle r="115" stroke="url(#gold)" stroke-width="3.2" stroke-dasharray=".4 5.62" stroke-linecap="round"/>
+      <use href="#petal" transform="rotate(0)"/>
+      <use href="#petal" transform="rotate(45)"/>
+      <use href="#petal" transform="rotate(90)"/>
+      <use href="#petal" transform="rotate(135)"/>
+      <use href="#petal" transform="rotate(180)"/>
+      <use href="#petal" transform="rotate(225)"/>
+      <use href="#petal" transform="rotate(270)"/>
+      <use href="#petal" transform="rotate(315)"/>
+      <use href="#bud" transform="rotate(22.5)"/>
+      <use href="#bud" transform="rotate(67.5)"/>
+      <use href="#bud" transform="rotate(112.5)"/>
+      <use href="#bud" transform="rotate(157.5)"/>
+      <use href="#bud" transform="rotate(202.5)"/>
+      <use href="#bud" transform="rotate(247.5)"/>
+      <use href="#bud" transform="rotate(292.5)"/>
+      <use href="#bud" transform="rotate(337.5)"/>
+    <circle r="32" fill="url(#gold)"/>
+    <circle r="26" fill="url(#ruby)" stroke="#804018" stroke-width="2"/>
+    <circle r="28" stroke="#fff2bf" stroke-width="2.6" stroke-dasharray=".5 5" stroke-linecap="round"/>
+    <path d="M-18-7Q-13-20 2-19" stroke="#ffcec0" stroke-width="3" stroke-linecap="round"/>
+    <path d="M0 191V214" stroke="url(#gold)" stroke-width="4"/>
+    <circle cy="211" r="7" fill="url(#bead)"/>
+    <path d="M0 215Q-31 259 0 261Q31 259 0 215Z" fill="url(#ruby)" stroke="url(#gold)" stroke-width="4.5"/>
+    <circle cy="269" r="5" fill="url(#bead)"/>
+  </g>
+  <use href="#flare" transform="translate(221 299)"/>
+  <use href="#flare" transform="translate(513 540) scale(.72)"/>
+  <use href="#flare" transform="translate(349 418) scale(.53)"/>
+</svg>

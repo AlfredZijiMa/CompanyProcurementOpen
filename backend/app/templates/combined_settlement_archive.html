@@ -1,0 +1,21 @@
+{% if order.inquiry.combined_settlement and order.inquiry.combined_settlement.get('record') %}
+{% set group=order.inquiry.combined_settlement %}{% set invoice=group.record.data.get('invoice') %}
+<section><h2>多PO合并结算 / Combined settlement</h2>
+{% if group.record.data.get('partial') %}<p>部分结算，仅核销本次来源，整张PO继续处理。 / Partial settlement; source POs remain open.</p>{% endif %}
+<p>{{ group.record.status }} · {% for member in group.members %}{{ member.po }} ({{ member.number }}) {% if member.reference_only %}已办结，仅关联留存 / Closed reference only{% endif %} {% endfor %}</p>
+{% if invoice %}<p>{{ invoice.settlement_number }} · {{ t(invoice.supplier) }} · {{ invoice.number }} · {{ invoice.invoice_date|replace('-','/') }}</p>
+<p><strong>原票 / Original: {{ invoice.currency }} {{ invoice.amount }}</strong> · 原单应付 / Original due: {{ invoice.due_date|replace('-','/') }}</p>
+<p>计算 / Calculated: {{ invoice.calculated_amount }} · {{ invoice.calculated_due_date|replace('-','/') }}</p>
+{% if invoice.issues %}<p><strong>{{ '差异已具名确认 / Differences confirmed' if group.record.data.get('difference_confirmation') else '差异待确认，尚未结单 / Discrepancies pending, not closed' }}</strong></p>{% endif %}
+{% set resolution=group.record.data.get('difference_confirmation') %}{% if resolution %}<p>{{ resolution.confirmed_name }} · {{ resolution.confirmed_at }}</p>{% for item in resolution['items'] %}<p>{{ item.original }} / {{ item.calculated }} — {{ item.reason }}</p>{% endfor %}{% endif %}
+<p>{{ invoice.remarks }}</p>{% endif %}
+<table><thead><tr><th>PO / 收退表</th><th>尺寸</th><th>收 CT</th><th>退 CT</th><th>留 CT</th><th>收／退／留 粒</th></tr></thead><tbody>
+{% for source in group.sources %}<tr><td>{{ source.po }} / {{ source.warehouse_number }}</td><td>{{ source.get('size',source.description) }}</td><td>{{ source.received }}</td><td>{{ source.unused }}</td><td>{{ source.get('receipt_retained',source.retained) }}</td><td>{{ source.get('received_pieces') if source.get('received_pieces') is not none else '—' }} / {{ source.get('returned_pieces') if source.get('returned_pieces') is not none else '—' }} / {{ source.get('retained_pieces') if source.get('retained_pieces') is not none else '—' }}</td></tr>{% endfor %}
+</tbody></table></section>{% endif %}
+{% if order.inquiry.combined_settlement and order.inquiry.combined_settlement.get('history') %}
+<section><h2>历次部分结算 / Partial settlement history</h2>
+{% for entry in order.inquiry.combined_settlement.history %}{% set inv=entry.data.get('invoice',{}) %}
+<article><h3>{{ inv.get('settlement_number','') }} · {{ entry.status }}</h3><p>{{ inv.get('number','') }} · {{ inv.get('currency','') }} {{ inv.get('amount','') }} · {{ inv.get('due_date','')|replace('-','/') }}</p>
+{% for item in inv.get('items',[]) %}<p>{{ item.po }} · {{ item.warehouse_number }} · {{ item.get('size','') }} · {{ item.retained }} {{ item.unit }} × {{ item.unit_price }}</p>{% endfor %}
+{% set evidence=entry.data.get('difference_confirmation') %}{% if evidence %}<p>{{ evidence.confirmed_name }} · {{ evidence.confirmed_at }}</p>{% for item in evidence['items'] %}<p>{{ item.original }} / {{ item.calculated }} · {{ item.reason }}</p>{% endfor %}{% endif %}
+</article>{% endfor %}</section>{% endif %}
